@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venecia y Florencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* VOICE: amigable, práctica, de amiga que ya fue; nada de folleto
+   IDEA: libreta de viaje con dos cuadernos, uno por ciudad, como tickets de vaporetto y entradas de museo
+   PICTURE: silueta del Puente de Rialto y la cúpula del Duomo sobre agua y cielo de atardecer
+   COLOUR and TYPE: azul laguna (Venecia), ladrillo de la cúpula (Florencia), oro de mosaico como acento; Cinzel (letras romanas) + Manrope
+   LAYOUT: banda de portada, fila de secciones, listas por renglón, fichas de spots con mapa y Pinterest, lista de tomas en dos columnas */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0d1417);--ink:light-dark(#1b2326,#e9ecea);--soft:light-dark(#5b6669,#a7b2b4);
+--line:light-dark(#e3e1da,#24313a);--card:light-dark(#ffffff,#131d22);
+--ven:light-dark(#12465a,#6fb3c9);--venbg:light-dark(#e8f1f3,#10262e);
+--flo:light-dark(#a8432c,#e98f74);--flobg:light-dark(#f7ebe6,#2a1914);
+--gold:light-dark(#b9871c,#e0b65a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,5vw,46px)}h3{font-size:20px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:#12465a;color:#f4efe2;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end}
+.hero h1{font-size:clamp(38px,7vw,68px)}
+.hero p{max-width:52ch;color:#d5e2e3;font-size:17px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.hero .chip{background:#ffffff1c;color:#f4efe2}
+.hero svg{width:100%;height:auto;display:block}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:var(--venbg);outline:none}
+.lead{max-width:68ch;color:var(--soft);margin:10px 0 0}
+.city-ven h2,.city-ven h3{color:var(--ven)}.city-flo h2,.city-flo h3{color:var(--flo)}
+.city-ven{background:var(--venbg)}.city-flo{background:var(--flobg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:28px}
+.list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.list li{display:grid;gap:2px}
+.list b{font-weight:700}
+.list span{color:var(--soft);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.links a{font-size:14px;font-weight:700;text-decoration:none;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.links a:hover,.links a:focus-visible{border-color:currentColor;outline:none}
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.spot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;align-content:start}
+.spot h4{margin:0;font-size:18px}
+.spot .when{font-size:13px;font-weight:700;color:var(--gold)}
+.spot dl{margin:0;display:grid;gap:6px;font-size:15px}
+.spot dt{font-weight:700;font-size:13px;color:var(--soft)}
+.spot dd{margin:0}
+.note{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px dashed var(--gold);font-size:15px;max-width:80ch}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:24px}
+.day{border-top:3px solid var(--ven);padding-top:12px}
+.day.f{border-color:var(--flo)}
+.day ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;margin-top:24px}
+.shots ol{margin:10px 0 0;padding-left:22px;display:grid;gap:10px}
+.shots li span{display:block;color:var(--soft);font-size:14px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:20px}
+.tips div{font-size:15px}
+.tips b{display:block;margin-bottom:4px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.sun{animation:sink 6s ease-out both}@keyframes sink{from{transform:translateY(-30px)}to{transform:none}}}
+</style></head><body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Venecia y Florencia</h1>
+      <p>Guía de Ana para su primera vez en Italia: lo imperdible por renglón, dónde comer, los spots de fotos más lindos (todos en zonas turísticas y de fácil acceso) y la lista de tomas para el video.</p>
+      <div class="meta"><span class="chip">3 días Venecia</span><span class="chip">1 día Florencia</span><span class="chip">Links de Google Maps y Pinterest en cada spot</span></div>
+    </div>
+    <svg viewBox="0 0 520 260" role="img" aria-label="Silueta del Puente de Rialto y la cúpula del Duomo al atardecer">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12465a"/><stop offset="1" stop-color="#e7a36b"/></linearGradient>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6a7c"/><stop offset="1" stop-color="#0d3443"/></linearGradient></defs>
+      <rect width="520" height="260" fill="url(#sky)"/>
+      <circle class="sun" cx="300" cy="150" r="34" fill="#f6cf8a"/>
+      <!-- Duomo -->
+      <g fill="#a8432c"><rect x="330" y="120" width="150" height="90"/><path d="M360 120 Q405 30 450 120Z"/><rect x="398" y="38" width="14" height="22"/></g>
+      <g fill="#c4583e"><rect x="368" y="104" width="74" height="18"/></g>
+      <rect x="300" y="70" width="22" height="140" fill="#8e3824"/>
+      <!-- Rialto -->
+      <path d="M20 210 Q150 110 280 210Z" fill="#f1e6cf"/>
+      <path d="M60 210 Q150 150 240 210Z" fill="#12465a"/>
+      <g fill="#e6d7b8"><rect x="112" y="142" width="22" height="20"/><rect x="146" y="134" width="24" height="24"/><rect x="180" y="142" width="22" height="20"/></g>
+      <rect y="210" width="520" height="50" fill="url(#wat)"/>
+      <g stroke="#f6cf8a" stroke-width="2" opacity=".5"><path d="M270 224h60M285 236h30M120 230h50"/></g>
+      <path d="M70 236 q40 8 90 0 l-8 6 q-37 6 -74 0z" fill="#0a0f12"/><rect x="146" y="214" width="3" height="22" fill="#0a0f12"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#venecia">Venecia</a><a href="#spots-venecia">Fotos Venecia</a><a href="#florencia">Florencia</a><a href="#spots-florencia">Fotos Florencia</a><a href="#plan">Plan por día</a><a href="#tomas">Tomas para el video</a><a href="#tips">Tips</a>
+</nav>
+
+<section class="band city-ven" id="venecia"><div class="wrap">
+  <h2>Venecia</h2>
+  <p class="lead">Todo lo importante está entre San Marco, Rialto y Dorsoduro, a pie o en vaporetto. Con tres días le da para el centro, Burano y un atardecer en el agua sin correr.</p>
+  <div class="cols" id="ven-cols"></div>
+</div></section>
+
+<section class="band" id="spots-venecia"><div class="wrap city-ven" style="background:none">
+  <h2>Spots de fotos en Venecia</h2>
+  <p class="lead">Todos están en la ruta turística, con gente alrededor y fáciles de encontrar. Cada ficha trae qué grabar del lugar y qué hacer ella.</p>
+  <div class="spots" id="ven-spots"></div>
+</div></section>
+
+<section class="band city-flo" id="florencia"><div class="wrap">
+  <h2>Florencia</h2>
+  <p class="lead">Un solo día, así que todo gira alrededor del Duomo, que queda a 10–15 min a pie de casi todo. Lo único que sí o sí hay que reservar antes: el David y la subida a la cúpula o al campanario.</p>
+  <div class="cols" id="flo-cols"></div>
+  <div class="note"><b>Lo de la Mona Lisa es verdad.</b> Lisa Gherardini, la modelo de la Gioconda, nació en Florencia en 1479 y se casó con el comerciante Francesco del Giocondo (de ahí el nombre). Según los historiadores, la familia vivía en Via della Stufa, junto al Mercado de San Lorenzo, y se cree que está enterrada en el antiguo convento de Sant'Orsola, a dos calles. El cuadro está en el Louvre de París, no en Italia.</div>
+</div></section>
+
+<section class="band" id="spots-florencia"><div class="wrap city-flo" style="background:none">
+  <h2>Spots de fotos en Florencia</h2>
+  <p class="lead">Todos en el centro histórico, que es peatonal casi por completo.</p>
+  <div class="spots" id="flo-spots"></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>Plan sugerido</h2>
+  <p class="lead">Ordenado por cercanía para no caminar de más. Los spots de fotos van a primera hora o al atardecer, que es cuando hay buena luz y menos gente.</p>
+  <div class="days" id="days"></div>
+</div></section>
+
+<section class="band" id="tomas" style="background:var(--venbg)"><div class="wrap">
+  <h2>Tomas para el video</h2>
+  <p class="lead">Las dos listas pesan igual: tomas del lugar solo para respirar entre escenas, y tomas con Ana para que el video sea suyo. Basadas en los videos de referencia que mandó (Piazzale al atardecer, el David, la Farmacia de Santa Maria Novella, la ventana frente al Duomo, la tira de fotos y la pose mirando hacia arriba).</p>
+  <div class="shots">
+    <div><h3 style="color:var(--ven)">Tomas del lugar</h3><ol id="shots-place"></ol></div>
+    <div><h3 style="color:var(--flo)">Tomas con Ana</h3><ol id="shots-ana"></ol></div>
+  </div>
+  <div class="note"><b>Cómo grabar para que yo lo edite fácil:</b> vertical 9:16, en 4K a 30 fps (y 60 fps para las que quiera en cámara lenta). Cada toma de 5 a 8 segundos, quieta al principio y al final. Primero el lugar solo y enseguida la misma toma con ella, así tengo para hacer transiciones. Si la familia no quiere grabar, un trípode pequeño con control bluetooth le resuelve casi todas.</div>
+</div></section>
+
+<section class="band" id="tips"><div class="wrap">
+  <h2>Tips para que todo salga bien</h2>
+  <div class="tips" id="tips-list"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Los horarios y precios cambian: confirmar en la web oficial de cada lugar antes de ir. Los links de Maps abren la búsqueda exacta del lugar en Google Maps; los de Pinterest abren ideas de fotos de ese mismo spot.</div></footer>
+
+<script>{
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const P=q=>'https://www.pinterest.com/search/pins/?q='+encodeURIComponent(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lk=(maps,pin)=>`<div class="links"><a href="${M(maps)}" target="_blank" rel="noopener">Google Maps</a>${pin?`<a href="${P(pin)}" target="_blank" rel="noopener">Pinterest</a>`:''}</div>`;
+const col=(t,items)=>`<div><h3>${esc(t)}</h3><ul class="list">${items.map(i=>`<li><b>${esc(i[0])}</b><span>${esc(i[1])}</span>${i[2]?lk(i[2],i[3]):''}</li>`).join('')}</ul></div>`;
+
+const ven=[
+ ['Imperdibles',[
+  ['Plaza San Marco','El corazón de Venecia. Ahí mismo están la Basílica, el Campanile, el Palacio Ducal y el Caffè Florian.','Piazza San Marco Venezia','piazza san marco photo'],
+  ['Basílica de San Marco','Los techos son de mosaico dorado. Entrada con reserva para no hacer cola.','Basilica di San Marco Venezia'],
+  ['Palacio Ducal y Puente de los Suspiros','Por dentro se cruza el puente de los Suspiros. Por fuera se ve desde el Ponte della Paglia.','Palazzo Ducale Venezia'],
+  ['Campanile de San Marco','Tiene ascensor: la vista de toda la plaza y la laguna desde arriba.','Campanile di San Marco'],
+  ['Puente de Rialto','El más famoso del Gran Canal. Al bajar por el lado del mercado está la orilla del mirador que te dijeron (Riva del Vin).','Ponte di Rialto','rialto bridge venice photo'],
+  ['Paseo en góndola','El de Civitatis que tenían pasa por el Puente de los Suspiros. Más barato: el traghetto, una góndola que solo cruza el canal (2 min).','Bacino Orseolo Venezia'],
+  ['Gran Canal en vaporetto línea 1','Es como un tour por 1 boleto: de Piazzale Roma a San Marco pasando por todos los palacios. Sentarse adelante, afuera.','Ferrovia vaporetto Venezia'],
+  ['Burano y Murano','Burano es la isla de las casas de colores; Murano, la del vidrio soplado. Medio día en vaporetto desde Fondamente Nove.','Burano Venezia','burano photo ideas'],
+  ['Teatro La Fenice','La ópera más bonita de Italia. Se visita de día con audioguía o se va a una función.','Teatro La Fenice'],
+  ['Librería Acqua Alta','Libros en góndolas, una escalera hecha de libros y gatos. Va gente, conviene ir temprano.','Libreria Acqua Alta Venezia','libreria acqua alta photo'],
+  ['Santa Maria della Salute y Punta della Dogana','La iglesia blanca de las postales y la punta con la mejor vista de San Marco desde el agua.','Basilica di Santa Maria della Salute']]],
+ ['Para comer',[
+  ['Suso','Gelato artesanal a pasos de Rialto. El que te recomendaron, con razón.','Suso Gelatoteca Venezia'],
+  ['I Tre Mercanti','Tiramisú en vasito de muchos sabores, cerca de San Marco.','I Tre Mercanti Venezia'],
+  ['Farini','Pizza al corte y panadería, rápido y barato. Tiene varios locales en el centro.','Farini Venezia'],
+  ['Granita','El "cepillado" italiano. Se pide en cualquier bar o heladería, sobre todo de limón o café.',''],
+  ['Cicchetti en un bacaro','Las tapas venecianas con un spritz. Cantina Do Mori, junto al mercado de Rialto, es de las más antiguas.','Cantina Do Mori Venezia'],
+  ['Caffè Florian','El café más antiguo de Italia, en la plaza. Caro, pero para una foto con un café adentro vale una vez.','Caffè Florian Venezia']]]
+];
+const flo=[
+ ['Imperdibles',[
+  ['Catedral Santa Maria del Fiore (Duomo)','La de mármol blanco, verde y rosa con la cúpula de Brunelleschi. Entrar es gratis; subir a la cúpula hay que reservarlo.','Cattedrale di Santa Maria del Fiore','florence duomo photo'],
+  ['Campanario de Giotto','Al lado del Duomo. Desde arriba se ve la cúpula de frente, la toma del primer video de referencia.','Campanile di Giotto'],
+  ['Galleria dell\'Accademia','Ahí está el David de Miguel Ángel. Reservar entrada con hora, temprano.','Galleria dell\'Accademia Firenze'],
+  ['Piazza della Signoria y Palazzo Vecchio','Plaza con estatuas al aire libre, gratis. Hay una réplica del David en la puerta del Palazzo.','Piazza della Signoria','piazza della signoria photo'],
+  ['Ponte Vecchio','El puente con joyerías encima. Para la foto, se ve mejor desde el puente de al lado.','Ponte Vecchio Firenze'],
+  ['Piazzale Michelangelo','El mirador de toda Florencia. Al atardecer es el momento.','Piazzale Michelangelo','piazzale michelangelo sunset'],
+  ['Giunti Odeon','La librería dentro de un cine antiguo, con butacas y pantalla.','Giunti Odeon Firenze','giunti odeon florence'],
+  ['Farmacia de Santa Maria Novella','Perfumería de los monjes de 1221, con salones de piso de cuadros. Sale en el tercer video de referencia.','Officina Profumo-Farmaceutica di Santa Maria Novella'],
+  ['Uffizi','El museo más famoso, pero con un día no da para Accademia y Uffizi juntos. Si eligen uno, que sea el David.','Galleria degli Uffizi']]],
+ ['Para comer',[
+  ['All\'Antico Vinaio','El sándwich de schiacciata más famoso. Hay cola pero avanza rápido.','All\'Antico Vinaio Via dei Neri'],
+  ['Mercato Centrale','Mercado con piso de comida: pasta fresca, pizza, trufa. Bueno para todos los gustos de la familia.','Mercato Centrale Firenze'],
+  ['Gelato en Vivoli','De las heladerías más antiguas de la ciudad.','Vivoli Firenze'],
+  ['Bistecca alla fiorentina','El chuletón típico, para compartir. Se pide por peso.','']]]
+];
+document.getElementById('ven-cols').innerHTML=ven.map(c=>col(c[0],c[1])).join('');
+document.getElementById('flo-cols').innerHTML=flo.map(c=>col(c[0],c[1])).join('');
+
+const spot=s=>`<article class="spot"><div class="when">${esc(s.h)}</div><h4>${esc(s.n)}</h4><p style="margin:0;font-size:15px">${esc(s.w)}</p><dl><dt>Toma del lugar</dt><dd>${esc(s.l)}</dd><dt>Toma con Ana</dt><dd>${esc(s.a)}</dd></dl>${lk(s.m,s.p)}</article>`;
+const vs=[
+ {n:'Ponte dell\'Accademia',h:'Atardecer o 8 am',w:'La vista clásica del Gran Canal con la cúpula de la Salute al fondo. Es un puente de madera muy concurrido.',l:'Plano abierto del canal con vaporettos pasando, y un acercamiento lento a la Salute.',a:'Apoyada en la baranda mirando hacia la Salute, de espaldas o de perfil, con el pelo al viento.',m:'Ponte dell\'Accademia Venezia',p:'ponte dell accademia photo'},
+ {n:'Góndolas del Molo San Marco',h:'Amanecer',w:'Las góndolas amarradas con San Giorgio Maggiore enfrente, sobre el agua. Es la postal de Venecia.',l:'Góndolas meciéndose en primer plano, San Giorgio desenfocado detrás. Hiperlapso caminando por la Riva.',a:'Caminando por la orilla junto a los postes de las góndolas, mirando el agua.',m:'Molo San Marco gondole',p:'venice gondolas san giorgio sunrise'},
+ {n:'Ponte della Paglia',h:'Mañana temprano',w:'Desde este puente se ve el Puente de los Suspiros. A las 10 ya está lleno.',l:'Góndola pasando por debajo del Puente de los Suspiros.',a:'De perfil en la baranda, con el puente detrás.',m:'Ponte della Paglia Venezia',p:'bridge of sighs photo'},
+ {n:'Riva del Vin, Rialto',h:'Atardecer y de noche',w:'El mirador que te recomendaron: bajando el Rialto por el lado del mercado, la orilla que tiene el puente de frente.',l:'El puente iluminado de noche y góndolas pasando por debajo.',a:'Caminando por la orilla con el puente detrás, girando hacia la cámara.',m:'Riva del Vin Venezia',p:'rialto bridge photo spot'},
+ {n:'Plaza San Marco vacía',h:'Antes de las 8 am',w:'A primera hora la plaza está casi sola y se ven los arcos sin gente.',l:'Plano bajo de la plaza con la Basílica; paneo bajo los arcos de las Procuratie.',a:'Caminando hacia la cámara en el centro de la plaza, o bajo los arcos.',m:'Piazza San Marco Venezia',p:'piazza san marco empty morning photo'},
+ {n:'Bacino Orseolo',h:'Cualquier hora',w:'Detrás de la plaza, donde se estacionan las góndolas en fila. Es de donde salen muchos paseos.',l:'Góndolas en fila desde arriba, gondoleros con sombrero.',a:'Subiendo a la góndola, o sentada adentro riéndose.',m:'Bacino Orseolo Venezia',p:'bacino orseolo gondola'},
+ {n:'Librería Acqua Alta',h:'Al abrir',w:'La escalera de libros del patio y la góndola llena de libros.',l:'Detalle de los libros húmedos, el gato dormido, la góndola.',a:'Subiendo la escalera de libros y mirando el canal de atrás.',m:'Libreria Acqua Alta Venezia',p:'libreria acqua alta photo ideas'},
+ {n:'Punta della Dogana',h:'Atardecer',w:'La punta entre el Gran Canal y la Giudecca. Abierta, tranquila y con vista a San Marco.',l:'El sol bajando sobre el agua y los barcos.',a:'Sentada en el borde mirando hacia San Marco, plano de espaldas.',m:'Punta della Dogana',p:'punta della dogana venice'},
+ {n:'Campanario de San Giorgio Maggiore',h:'Tarde',w:'La mejor vista de San Marco desde arriba y con menos fila que el Campanile. Vaporetto línea 2, una parada.',l:'Panorámica de la plaza y la laguna.',a:'En la ventana del campanario con Venecia detrás.',m:'San Giorgio Maggiore campanile',p:'san giorgio maggiore view venice'},
+ {n:'Burano',h:'Mañana',w:'Las casas de colores. Hay fotos en cada esquina de la calle principal y la Fondamenta.',l:'Paneo lateral por fachadas de colores y ropa tendida.',a:'Frente a una puerta de color que combine con su outfit, caminando o apoyada.',m:'Burano Venezia',p:'burano photo ideas'},
+ {n:'Scala Contarini del Bovolo',h:'Mediodía',w:'Escalera en caracol a 5 min de Rialto, en Campo Manin. Pequeña entrada pagada.',l:'Tilt de abajo hacia arriba por la escalera.',a:'Asomada en uno de los arcos de arriba saludando.',m:'Scala Contarini del Bovolo',p:'scala contarini del bovolo'},
+ {n:'Teatro La Fenice',h:'Visita de día',w:'Salón dorado con palcos.',l:'Paneo del techo y los palcos.',a:'Asomada desde un palco mirando el escenario.',m:'Teatro La Fenice',p:'teatro la fenice interior'}
+];
+const fs=[
+ {n:'Via dei Servi',h:'Mañana',w:'Una calle recta que termina en la cúpula del Duomo. Sale de Piazza Santissima Annunziata.',l:'La cúpula al fondo de la calle, acercándose caminando.',a:'Caminando hacia la cúpula, plano de espaldas.',m:'Via dei Servi Firenze',p:'via dei servi duomo photo'},
+ {n:'Plaza del Duomo',h:'8 am',w:'La fachada de mármol con poca gente.',l:'Tilt de abajo a arriba por la fachada hasta el cielo.',a:'Mirando hacia arriba, como la pose de la foto del Duomo de Milán que mandó.',m:'Piazza del Duomo Firenze',p:'florence duomo photo ideas'},
+ {n:'Cima del Campanario de Giotto',h:'Reservar hora',w:'Desde arriba la cúpula queda de frente y enorme.',l:'La cúpula con la ciudad detrás, como el primer video de referencia.',a:'Mirando por la reja con la cúpula detrás.',m:'Campanile di Giotto',p:'giotto bell tower view'},
+ {n:'Terraza de La Rinascente',h:'Tarde',w:'Café en la azotea de la tienda, en Piazza della Repubblica, con la cúpula enfrente. Se entra gratis y se consume algo.',l:'La cúpula entre los techos.',a:'Con un café o un spritz en la mano y el Duomo detrás.',m:'La Rinascente Firenze',p:'rinascente florence terrace'},
+ {n:'Ponte Santa Trinita',h:'Atardecer',w:'El puente de al lado del Ponte Vecchio, desde donde se ve completo.',l:'El Ponte Vecchio reflejado en el Arno.',a:'Apoyada en el muro con el Ponte Vecchio detrás.',m:'Ponte Santa Trinita Firenze',p:'ponte vecchio photo spot'},
+ {n:'Piazzale Michelangelo',h:'Atardecer',w:'Mirador de toda la ciudad. Buses 12 y 13 desde el centro, o 20 min subiendo a pie.',l:'Timelapse del sol bajando sobre la cúpula.',a:'Sentada en la escalinata de espaldas mirando la ciudad.',m:'Piazzale Michelangelo',p:'piazzale michelangelo photo ideas'},
+ {n:'Fotoautomatica',h:'Cualquier hora',w:'Las cabinas de fotos en blanco y negro, la de la foto de referencia.',l:'La cabina con la cortina roja.',a:'La mano con la tira de fotos en primer plano y la cabina desenfocada detrás.',m:'Fotoautomatica Firenze',p:'fotoautomatica florence'},
+ {n:'Giunti Odeon',h:'Tarde',w:'Librería dentro de un cine de 1920, en Piazza Strozzi.',l:'Paneo de las butacas con la pantalla.',a:'Sentada en las butacas con un libro.',m:'Giunti Odeon Firenze',p:'giunti odeon'},
+ {n:'Farmacia de Santa Maria Novella',h:'Mañana',w:'Salones antiguos con frascos y piso de ajedrez, a pasos de la estación.',l:'Detalles de los frascos y el techo pintado.',a:'Oliendo un perfume en el mostrador.',m:'Officina Profumo-Farmaceutica di Santa Maria Novella',p:'santa maria novella pharmacy'},
+ {n:'Loggia dei Lanzi',h:'Cualquier hora',w:'Galería de estatuas al aire libre en Piazza della Signoria. Gratis.',l:'Las estatuas de cerca y la torre del Palazzo Vecchio.',a:'Caminando entre las estatuas.',m:'Loggia dei Lanzi',p:'loggia dei lanzi photo'}
+];
+document.getElementById('ven-spots').innerHTML=vs.map(spot).join('');
+document.getElementById('flo-spots').innerHTML=fs.map(spot).join('');
+
+const days=[
+ ['Venecia · Día 1',['Plaza San Marco vacía, 7:30 am','Basílica de San Marco','Palacio Ducal y Puente de los Suspiros','Ponte della Paglia y Bacino Orseolo','Tiramisú en I Tre Mercanti','Librería Acqua Alta','Rialto al atardecer y gelato en Suso','Cicchetti en Cantina Do Mori'],''],
+ ['Venecia · Día 2',['Vaporetto a Burano en la mañana','Murano de regreso','Scala Contarini del Bovolo','Teatro La Fenice','Góndola a la tarde','Gran Canal en vaporetto línea 1 de noche'],''],
+ ['Venecia · Día 3',['Ponte dell\'Accademia, 8 am','Santa Maria della Salute','Pizza en Farini','Punta della Dogana','Campanario de San Giorgio Maggiore','Góndolas del Molo San Marco al atardecer'],''],
+ ['Florencia · 1 día',['Galleria dell\'Accademia, 8:15 am con reserva','Via dei Servi hacia el Duomo','Duomo y Campanario de Giotto','Mercato Centrale o All\'Antico Vinaio','Piazza della Signoria y Ponte Vecchio','Ponte Santa Trinita','Giunti Odeon y Fotoautomatica','Piazzale Michelangelo al atardecer'],'f']
+];
+document.getElementById('days').innerHTML=days.map(d=>`<div class="day ${d[2]}"><h3>${esc(d[0])}</h3><ol>${d[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
+
+const place=[
+ ['POV desde la proa del vaporetto','Avanzando por el Gran Canal, cámara fija al frente. Ideal para abrir el video.'],
+ ['Reflejos en el agua','Grabar el reflejo de los palacios en el canal y girar el teléfono hacia arriba hasta la fachada real.'],
+ ['Góndola pasando bajo un puente','Desde arriba del puente, la góndola entra y sale del cuadro.'],
+ ['Tilt de la fachada del Duomo','De la puerta hasta la cúpula, lento.'],
+ ['El David de abajo hacia arriba','Como en el tercer video de referencia.'],
+ ['Detalles de comida','El gelato, el tiramisú, la schiacciata siendo cortada. Cerquita y con la mano entrando.'],
+ ['Atardecer en timelapse','Piazzale Michelangelo o Punta della Dogana, teléfono apoyado 2 minutos.'],
+ ['Calles con ropa tendida y puentecitos','Planos de 3 segundos para meter entre escenas.'],
+ ['Rialto y Ponte Vecchio de noche','Las luces reflejadas en el agua, para cerrar cada ciudad.']
+];
+const ana=[
+ ['Caminando de espaldas hacia el lugar','La cámara la sigue y ella se gira al final. Funciona en Via dei Servi, San Marco y Burano.'],
+ ['Mirando hacia arriba, quieta','La pose de la foto del Duomo de Milán. Va con texto encima tipo meme como en esa referencia.'],
+ ['La mano con algo en primer plano','La tira de Fotoautomatica, el gelato, el boleto de vaporetto, con el monumento desenfocado detrás.'],
+ ['Abriendo una ventana con vista','Como el segundo video de referencia, en el hotel o en la Rinascente.'],
+ ['Subiendo a la góndola','Desde el muelle, con la mano del gondolero. Y otra adentro riéndose.'],
+ ['Pelo al viento en el vaporetto','A 60 fps para cámara lenta.'],
+ ['En la escalera de libros de Acqua Alta','Subiendo y mirando el canal.'],
+ ['Brindis con vista','Un spritz con el Duomo o el Gran Canal detrás, solo manos y copas.'],
+ ['Transición de ciudad','Ella tapa la cámara con la mano en Venecia y la destapa en Florencia, misma pose en los dos lugares.']
+];
+const li=a=>a.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('');
+document.getElementById('shots-place').innerHTML=li(place);
+document.getElementById('shots-ana').innerHTML=li(ana);
+
+const tips=[
+ ['Reservar antes','David (Accademia), cúpula o campanario del Duomo y Basílica de San Marco. Las colas sin reserva son de horas.'],
+ ['Carteristas','Rialto, San Marco, el vaporetto y el Ponte Vecchio son las zonas de robo. Bolso cruzado adelante y el teléfono con correa.'],
+ ['Multas en Venecia','No se puede sentar a comer en las escaleras ni en el suelo de San Marco, ni meterse al agua. Las multas son altas.'],
+ ['Pase de vaporetto','Para 3 días sale más barato el pase de 72 horas que boletos sueltos.'],
+ ['Agua alta','En otoño e invierno la plaza San Marco puede inundarse por la marea. Llevar botas de lluvia o comprar las de plástico ahí.'],
+ ['Tasa de acceso a Venecia','Algunos días de primavera y verano se cobra a quien va por el día. Si duermen en Venecia no pagan, pero el hotel les da el código de exención.'],
+ ['Zapatos','Muchos puentes con escalones y piso de piedra. Nada de ruedas pequeñas en las maletas si se puede evitar.'],
+ ['Fotos sin gente','Antes de las 8 am o al atardecer. A mediodía todo está lleno y la luz es dura.']
+];
+document.getElementById('tips-list').innerHTML=tips.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('');
+}</script>
+</body></html>
